@@ -1,0 +1,6 @@
+.workbuddy
+public/model
+public/models
+server/models
+bun.lock
+pnpm-lock.yaml

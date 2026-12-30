@@ -1,0 +1,33 @@
+name: 构建基础镜像
+
+# 在 Actions 页面手动触发：用 base.Dockerfile 构建基础镜像并推送到 GHCR。
+# 换 Bun / ffmpeg 版本时才需要重新构建；日常改代码只需构建运行镜像。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-base-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 登录 GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 构建并推送基础镜像
+        shell: bash
+        run: |
+          set -euo pipefail
+          OWNER="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          BASE_IMAGE="ghcr.io/${OWNER}/media-library:base-bun1.5.0"
+          echo "基础镜像: ${BASE_IMAGE}"
+          docker build --pull -f base.Dockerfile -t "${BASE_IMAGE}" .
+          docker push "${BASE_IMAGE}"

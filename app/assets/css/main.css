@@ -1,0 +1,590 @@
+/**
+ * 全局视觉基线。
+ * 设计语言：深色资料柜侧栏 + 冷灰工作区 + 金色“安全灯”强调色。
+ * 目标是让信息密度高的媒体管理界面保持安静、精确、可长时间使用。
+ */
+
+:root:root {
+    /* 基础色板 */
+    --app-bg: #eceeea;
+    --app-surface: #fbfbf8;
+    --app-surface-raised: #ffffff;
+    --app-surface-soft: #f3f5f1;
+    --app-ink: #141a1d;
+    --app-ink-soft: #354046;
+    --app-muted: #6d7872;
+    --app-faint: #99a29d;
+    --app-line: #d9ded8;
+    --app-line-strong: #c3cbc4;
+    --app-sidebar: #12181b;
+    --app-sidebar-soft: #1a2326;
+    --app-gold: #b7791f;
+    /* 页面内容宽度：普通页面 1600（含左右边距），控制台/个人设置 1330 */
+    --app-page-max: 1600px;
+    --app-narrow-max: 1330px;
+    --app-gold-soft: #f2e4c5;
+    --app-gold-line: #e2c98f;
+    /* 金色浅底 + 其上的深金文字：成对出现，深色下一起换 */
+    --app-gold-wash: #fbf5e8;
+    --app-gold-ink: #6b4a13;
+    --app-danger: #b42318;
+    --app-danger-soft: #fbe9e7;
+
+    /* 圆角与阴影 */
+    --app-radius-xl: 20px;
+    --app-radius-lg: 14px;
+    --app-radius-md: 10px;
+    --app-radius-sm: 7px;
+    --app-shadow-sm: 0 1px 2px rgb(20 26 29 / 4%);
+    --app-shadow-md: 0 18px 40px -28px rgb(20 26 29 / 35%);
+    --app-shadow-lg: 0 32px 80px -40px rgb(10 15 18 / 55%);
+
+    /* 字体 */
+    --font-display: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-body: BlinkMacSystemFont, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'Cascadia Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+    /* TDesign 主题映射 */
+    --td-brand-color: #141a1d;
+    --td-brand-color-hover: #2c363a;
+    --td-brand-color-focus: #3d484c;
+    --td-brand-color-active: #05090b;
+    --td-brand-color-disabled: #aeb6b1;
+    --td-brand-color-light: #eef0ec;
+    --td-brand-color-light-hover: #e4e8e2;
+    --td-bg-color-page: var(--app-bg);
+    --td-bg-color-container: var(--app-surface-raised);
+    --td-bg-color-container-hover: var(--app-surface-soft);
+    --td-text-color-primary: var(--app-ink);
+    --td-text-color-secondary: var(--app-muted);
+    --td-text-color-placeholder: var(--app-faint);
+    --td-border-level-1-color: var(--app-line);
+    --td-border-level-2-color: var(--app-line-strong);
+    --td-radius-default: 10px;
+    --td-radius-medium: 12px;
+    --td-radius-large: 16px;
+    --td-font-family: var(--font-body);
+    --td-font-family-medium: var(--font-body);
+}
+
+/*
+ * 亮色品牌色阶：把 TDesign 默认蓝整组换成墨黑。
+ * 官方亮色是「1 最浅 → 10 最深」，主色取 7（--td-brand-color 指向它）；
+ * 用 :root:root 提特异性，否则会被官方同属性规则压回蓝色。
+ */
+:root:root {
+    --td-brand-color-1: #f4f5f4;
+    --td-brand-color-2: #e9ecea;
+    --td-brand-color-3: #d8dedb;
+    --td-brand-color-4: #bcc6c0;
+    --td-brand-color-5: #8b9691;
+    --td-brand-color-6: #55625f;
+    --td-brand-color-7: #141a1d;
+    --td-brand-color-8: #0d1214;
+    --td-brand-color-9: #080c0e;
+    --td-brand-color-10: #040708;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--app-bg);
+    color-scheme: light;
+}
+
+/* ---------- 暗色主题 ----------
+ * 只换令牌 + 少量写死浅色的浮层/提示块；组件本身都走 var(--app-*)。
+ */
+:root.dark {
+    color-scheme: dark;
+    /* 中性炭灰：与 TDesign 自带的深色 token 同源（page 18 / container 24 / hover 2c），
+     * 两套色板同一梯度，项目自有组件和 TD 组件放在一起不会一边灰一边绿。 */
+    --app-bg: #181818;
+    --app-surface: #1c1c1c;
+    --app-surface-raised: #242424;
+    --app-surface-soft: #2c2c2c;
+    --app-ink: #e9e9e9;
+    --app-ink-soft: #d2d2d2;
+    --app-muted: #9a9a9a;
+    --app-faint: #6e6e6e;
+    --app-line: #393939;
+    --app-line-strong: #5e5e5e;
+    --app-sidebar: #121212;
+    --app-sidebar-soft: #1a1a1a;
+    --app-gold: #d7a24d;
+    --app-gold-soft: #3a2c14;
+    --app-gold-line: #6a5124;
+    --app-gold-wash: #2a2114;
+    --app-gold-ink: #e6b366;
+    --app-danger: #e57b6d;
+    --app-danger-soft: #3a211d;
+    --app-shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+    --app-shadow-md: 0 18px 40px -28px rgb(0 0 0 / 65%);
+    --app-shadow-lg: 0 32px 80px -40px rgb(0 0 0 / 80%);
+
+}
+
+/* ---------- 自有组件的暗色 ----------
+ * TDesign 的深色 token 只管它自己的组件；顶栏、下拉面板、图标按钮这些是项目自己的，
+ * 需要一套对应的深色值。之前清理组件修补时误删过一批，这里按原值恢复。
+ */
+:root.dark ::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 20%);
+    background-clip: content-box;
+}
+
+:root.dark .app-nav {
+    border-bottom-color: rgb(57 57 57 / 36%);
+    background: rgb(18 18 18 / 70%);
+}
+
+:root.dark .brand-mark {
+    border-color: rgb(255 255 255 / 10%);
+    background: rgb(255 255 255 / 6%);
+}
+
+:root.dark .nav-link:hover,
+:root.dark .icon-button:hover,
+:root.dark .avatar-button:hover {
+    background: rgb(255 255 255 / 8%);
+}
+
+:root.dark .nav-link.is-active {
+    background: rgb(215 162 77 / 16%);
+    color: #e6b567;
+}
+
+:root.dark .search-panel {
+    background: rgb(24 24 24 / 66%);
+}
+
+:root.dark .lib-thumb {
+    background: linear-gradient(150deg, #2c2c2c, #242424);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+}
+
+:root.dark .foot-link:hover {
+    background: rgb(255 255 255 / 7%);
+}
+
+:root.dark .scan-notice {
+    border-color: var(--app-gold-line);
+    background: #241f16;
+    color: #e2bd83;
+}
+
+:root.dark .work-chip {
+    background: rgb(38 38 38 / 88%);
+    color: #e2bd83;
+}
+
+:root.dark .nav-link,
+:root.dark .icon-button,
+:root.dark .avatar-button {
+    color: var(--app-ink-soft);
+}
+
+:root.dark .hit:hover,
+:root.dark .lib-cell:hover {
+    background: rgb(215 162 77 / 12%);
+}
+
+:root.dark .task-card.is-running {
+    background: linear-gradient(180deg, #241f16, var(--app-surface-raised));
+}
+
+/* 注意：.task-row 现在是任务页的表格行（中性），暗色下不该是暖棕底。
+   这条曾经留给旧版任务卡，任务页重做后已经不再需要，只保留 .all-entry。 */
+:root.dark .all-entry {
+    border-color: var(--app-gold-line);
+    background: #221d14;
+}
+
+:root.dark .stat {
+    background: rgb(255 255 255 / 5%);
+}
+
+:root.dark .settings-nav {
+    background: rgb(255 255 255 / 4%);
+}
+
+:root.dark .nav-entry.is-active {
+    background: rgb(215 162 77 / 16%);
+}
+
+:root.dark .nav-entry.is-active .nav-entry-label {
+    color: #e6b567;
+}
+
+:root.dark .picked {
+    border-color: var(--app-gold-line);
+    background: #241f16;
+    color: #e2bd83;
+}
+
+:root.dark .global-search .search-field {
+    border-color: var(--app-line);
+    background: rgb(255 255 255 / 6%);
+}
+
+:root.dark .global-search.is-open .search-field,
+:root.dark .global-search .search-field:focus-within {
+    background: rgb(255 255 255 / 12%);
+}
+
+:root.dark .global-search .search-input {
+    color: var(--app-ink);
+}
+
+:root.dark .movie-card .poster-frame {
+    background: #242424;
+}
+
+:root.dark .dir-row:hover,
+:root.dark .crumb:hover {
+    background: rgb(255 255 255 / 8%);
+}
+
+
+/*
+ * 暗色交给 TDesign 自带的色板（阴影、状态、禁用都不管），
+ * 只把品牌色这一组 CSS 变量换成金：官方暗色的 brand 是蓝，和这套黑金基调对不上。
+ *
+ * 三件事：
+ * 1) 覆盖的是色板变量（brand-color-1..10），不是组件样式——按钮、开关、选中态自动跟着变；
+ * 2) 选择器必须是 :root:root.dark（0,2,0）。官方色板是 :root.dark（0,1,0），
+ *    写 html.dark（0,1,1）会被它压住，实测品牌色仍是官方蓝；
+ * 3) 主按钮文字仍需单独给深色：金底配官方反白字对比只有 2.2:1，读不清。
+ * 梯度方向跟官方暗色一致：1 最暗 → 10 最亮（亮色那套正好相反，1 最浅 → 10 最深）。
+ */
+:root:root.dark {
+    --td-brand-color-1: #2a2114;
+    --td-brand-color-2: #3a2c14;
+    --td-brand-color-3: #4d3a18;
+    --td-brand-color-4: #6a5124;
+    --td-brand-color-5: #8a6a2c;
+    --td-brand-color-6: #a5822f;
+    --td-brand-color-7: #c0933a;
+    --td-brand-color-8: #d7a24d;
+    --td-brand-color-9: #e2b063;
+    --td-brand-color-10: #ebbd75;
+
+    /*
+     * 基础品牌变量也得在这里显式给一遍。
+     * 亮色块把 --td-brand-color 写成了墨黑（#141a1d），特异性 0,2,0；
+     * TDesign 自己的暗色规则 :root.dark 也是 0,2,0，谁后到谁赢——而它是运行时注入的，
+     * 于是刷新时主按钮会先黑 1 秒多再变金。这里用 0,3,0 直接钉死，首帧就是金色。
+     */
+    --td-brand-color: var(--td-brand-color-8);
+    --td-brand-color-hover: var(--td-brand-color-9);
+    --td-brand-color-focus: var(--td-brand-color-5);
+    --td-brand-color-active: var(--td-brand-color-10);
+    --td-brand-color-disabled: #5e5e5e;
+    --td-brand-color-light: var(--td-brand-color-1);
+    --td-brand-color-light-hover: var(--td-brand-color-2);
+}
+
+/* 只对实心按钮给深色字：描边/文字变体的 primary 是金框金字，改了就看不清 */
+:root:root.dark .t-button--theme-primary:not(.t-button--variant-outline):not(.t-button--variant-text):not(.t-button--variant-dashed) {
+    color: #201505;
+}
+
+body {
+    min-height: 100%;
+    background: var(--app-bg);
+    color: var(--app-ink);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    user-select: none;
+}
+
+::selection {
+    background: var(--app-gold-soft);
+    color: var(--app-ink);
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+/* 原生 button 的默认光标是箭头，用 button 包整张卡片的（历史、演员作品）看着像不可点 */
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* 细滚动条，避免密集列表里出现粗重的系统滚动条 */
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: rgb(109 120 114 / 35%);
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgb(109 120 114 / 55%);
+    background-clip: content-box;
+}
+
+/* 统一的页面骨架 */
+/* 控制台里的页面不再自己留边距：外层 content-row 已经统一处理 */
+.content-row.is-console .page-shell {
+    max-width: none;
+    padding: 0;
+}
+
+.page-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: var(--app-page-max);
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+/* 控制台与个人设置用更窄的版心：表单和表格不需要 1600 那么宽 */
+.page-shell.is-narrow {
+    max-width: var(--app-narrow-max);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.4vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--app-ink);
+}
+
+@media (max-width: 768px) {
+    .page-subtitle {
+        white-space: normal;
+    }
+}
+
+.page-subtitle {
+    max-width: 100%;
+    margin: 6px 0 0;
+    color: var(--app-muted);
+    font-size: 13px;
+}
+
+.surface-panel {
+    overflow: hidden;
+    border: 1px solid var(--td-component-border);
+    border-radius: var(--app-radius-lg);
+    background: var(--td-bg-color-container);
+}
+
+/* 设置页的统一内容区：媒体库 / 播放 / 外观 / 刮削各分区共用一套内边距。
+ * 以前每个页面自己写一份，媒体库那页漏了，内容就贴在面板边框上。 */
+/* 设置页的字段分组：媒体库 / 播放 / 外观 / 刮削 / 个人设置共用一套，
+ * 以前每个页面各抄一份，改一处要改五遍。 */
+.form-block {
+    margin-bottom: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--app-line);
+}
+
+.form-block:last-child {
+    border-bottom: 0;
+}
+
+.form-block h3 {
+    margin: 0 0 14px;
+    color: var(--app-ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.field-hint {
+    display: block;
+    flex: 0 0 100%;
+    margin-top: 8px;
+    color: var(--app-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.settings-content {
+    min-width: 0;
+    padding: 22px;
+}
+
+@media (max-width: 720px) {
+    .settings-content {
+        padding: 16px;
+    }
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--app-line);
+}
+
+.code-text {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: -0.01em;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 64px 24px;
+    text-align: center;
+    color: var(--app-muted);
+}
+
+.empty-state strong {
+    color: var(--app-ink-soft);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.empty-state p {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 13px;
+}
+
+/* TDesign 组件的轻量对齐：不改组件行为，只统一表面质感 */
+.t-button {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.t-input,
+.t-textarea,
+.t-input-number,
+.t-select {
+    border-radius: var(--app-radius-md);
+}
+
+/*
+ * 浮层统一走「玻璃」：TDesign 给 .t-popup__content 铺了一层不透明底，
+ * 项目自己的半透明面板会被它压成实心白，背景模糊也就失效了。
+ * 改成半透明 + backdrop-filter，底色跟着主题 token 走（深色自动变深）。
+ */
+/* html 前缀是为了压过 TDesign 自己的 .t-popup__content（同特异性时它的样式表在后面） */
+html .t-popup__content {
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius-lg);
+    background-color: color-mix(in srgb, var(--app-surface-raised) 66%, transparent);
+    backdrop-filter: blur(14px) saturate(1.6);
+}
+
+/* 弹窗与导航 TPopup 共用同一套玻璃底：半透明 + 背景模糊，描边跟主题 token 走 */
+html .t-dialog {
+    overflow: hidden;
+    border: 1px solid var(--app-line);
+    border-radius: var(--app-radius-xl);
+    background-color: color-mix(in srgb, var(--app-surface-raised) 66%, transparent);
+    backdrop-filter: blur(14px) saturate(1.6);
+    box-shadow: var(--app-shadow-lg);
+}
+
+.t-dialog__header {
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.t-table {
+    background: transparent;
+}
+
+.t-table th {
+    background: var(--app-surface-soft) !important;
+    color: var(--app-muted) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.t-table td {
+    border-color: var(--app-line) !important;
+}
+
+.t-tag {
+    border-radius: 999px;
+}
+
+.t-select-option.t-is-disabled, .t-select-option.t-is-disabled:hover {
+    background: transparent!important;
+}
+
+/* 减少动态偏好 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-shell {
+        padding: 20px 16px 36px;
+    }
+
+    /* 标题左、操作右：先占满整行，操作换到第二行，避免把标题挤成竖排 */
+    .page-header {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    .page-header > :first-child {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .page-header .header-actions,
+    .page-header .settings-actions {
+        flex: 1 1 100%;
+        margin-left: 0;
+    }
+}

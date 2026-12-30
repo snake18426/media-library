@@ -1,0 +1,35 @@
+services:
+    media-library:
+        # Docker Hub 镜像，用户名需与仓库 Secrets 里的 DOCKERHUB_USERNAME 一致
+        image: docker.io/snake18426/media-library:latest
+        container_name: media-library
+        restart: unless-stopped
+        ports:
+            - '9191:9191'
+        devices:
+            # 挂载 GPU 渲染节点：Intel 核显 / AMD 核显与独显通用（不是 Intel 专用）
+            # NVIDIA 不挂这里，改用 nvidia-container-toolkit（--gpus all）走 nvenc
+            - /dev/dri:/dev/dri
+        group_add:
+              # 填 NAS 上 video / render 组的 gid，按下面命令查询后替换
+              # getent group video render
+              # 若系统没有 getent，用：cat /etc/group | grep -E '^(video|render):'
+              # 也可直接看渲染节点属组：ls -ln /dev/dri/
+              - "44"
+              - "105"
+        environment:
+            # 仅 Intel 核显需要（Gen8/9 及以后走 iHD；镜像只装了 intel-media-va-driver）。
+            # AMD 核显/独显改成 radeonsi 或删除；NVIDIA 不用该变量（走 nvenc）。
+            LIBVA_DRIVER_NAME: iHD
+            TZ: Asia/Shanghai
+        volumes:
+            # SQLite 索引、账号、缩略图（必须持久化）
+            - /vol1/1000/docker/media-library/data:/app/data
+            # 媒体目录：按实际共享文件夹路径修改，挂到容器内 /app/media
+            - /vol2/1000/V已整理:/app/media
+        healthcheck:
+            test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:9191/api/auth/status']
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 20s

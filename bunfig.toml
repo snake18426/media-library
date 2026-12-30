@@ -1,0 +1,12 @@
+[install]
+registry = "https://registry.npmmirror.com/"
+
+[fmt]
+printWidth = 180
+tabWidth = 4
+semi = false
+singleQuote = true
+trailingComma = "none"
+arrowParens = "always"
+vueIndentScriptAndStyle = false
+sortPackageJson = true

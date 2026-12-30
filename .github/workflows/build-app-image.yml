@@ -1,0 +1,53 @@
+name: 构建运行镜像
+
+# 在 Actions 页面手动触发：用 Dockerfile 构建运行镜像并推送到 Docker Hub。
+# 依赖已推送到 GHCR 的基础镜像（请先运行「构建基础镜像」）。
+# 需要在仓库 Secrets 配置 DOCKERHUB_USERNAME 与 DOCKERHUB_TOKEN（Access Token，Read & Write）。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-runtime-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # 版本号按当天提交数递增，需要完整提交历史
+          fetch-depth: 0
+
+      - name: 登录 GHCR（拉取基础镜像）
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 登录 Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: 构建并推送运行镜像
+        shell: bash
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          set -euo pipefail
+          OWNER="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          BASE_IMAGE="ghcr.io/${OWNER}/media-library:base-bun1.5.0"
+          APP_REPO="docker.io/$(echo "${DOCKERHUB_USERNAME}" | tr '[:upper:]' '[:lower:]')/media-library"
+          TODAY="$(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          APP_VERSION="$(TZ=Asia/Shanghai date +%y.%m%d).$(git rev-list --count --since="${TODAY} 00:00:00 +0800" HEAD)"
+          echo "应用镜像版本: ${APP_VERSION}"
+          docker build --pull --build-arg BASE_IMAGE="${BASE_IMAGE}" \
+            -t "${APP_REPO}:latest" \
+            -t "${APP_REPO}:${APP_VERSION}" \
+            -t "${APP_REPO}:${GITHUB_SHA::7}" .
+          docker push "${APP_REPO}:latest"
+          docker push "${APP_REPO}:${APP_VERSION}"
+          docker push "${APP_REPO}:${GITHUB_SHA::7}"

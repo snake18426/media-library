@@ -1,0 +1,13 @@
+{
+    "extends": "./.nuxt/tsconfig.json",
+    "compilerOptions": {
+        "strict": false,
+        "noImplicitAny": true,
+        "strictNullChecks": false,
+        "allowJs": true,
+        "skipLibCheck": true,
+        "baseUrl": ".",
+        "paths": {}
+    },
+    "exclude": ["node_modules", ".output", ".nuxt", "data", "media"]
+}
