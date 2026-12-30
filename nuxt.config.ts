@@ -27,6 +27,13 @@ export default defineNuxtConfig({
     },
 
     css: ['~/assets/css/main.css'],
+    postcss: {
+        plugins: {
+            // TDesign 1.21 的 calc(336px - var(--td-comp-margin-l) * 2 - 0) 会被 postcss-calc 判为无效，
+            // 构建时刷 Invalid CSS calculation type 警告；关掉 calc 优化即可，CSS 结果不变。
+            cssnano: { preset: ['default', { calc: false }] }
+        }
+    },
     modules: ['@tdesign-vue-next/nuxt', '@nuxt/eslint'],
     // 导航高亮由各 NuxtLink 的 is-active 自行控制；关掉 vue-router 默认的
     // router-link-active / router-link-exact-active 类，避免 SSR 与客户端 hydration 时
